@@ -8,29 +8,6 @@ namespace Client
     {
         static async Task Main(string[] args)
         {
-            /*var port = 0; // какой-нибудь порт текущей машины
-            var host = ""; // local host скорее всего
-
-            using var socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
-            try
-            {
-                await socket.ConnectAsync(host, port);
-                var message = Console.ReadLine();
-                var messageBytes = Encoding.UTF8.GetBytes(message);
-                await socket.SendAsync(messageBytes);
-
-                socket.Shutdown(SocketShutdown.Send); // для того, чтобы в конце ReceiveAsync возвратил данные, а не продолжал ждать
-
-                var responseBytes = new byte[512];
-                int bytesCount = await socket.ReceiveAsync(responseBytes);
-                string response = Encoding.UTF8.GetString(responseBytes, 0, bytesCount);
-                Console.WriteLine(response);
-            }
-            catch (SocketException ex)
-            {
-                Console.WriteLine(ex.Message);
-            }*/
-
             using var socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
             try
             {
@@ -65,9 +42,6 @@ namespace Client
 
                     Console.WriteLine($"Сообщение сервера: {Encoding.UTF8.GetString(response.ToArray())}\n");
                 }
-
-                
-
             }
             catch (SocketException)
             {

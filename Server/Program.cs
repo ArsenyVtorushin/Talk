@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Server
 {
-    internal class Program
+    internal class Program//54654s
     {
         static async Task Main(string[] args)
         {
